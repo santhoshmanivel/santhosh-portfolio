@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design tokens
+   Dark is the default (matches :root), .light overrides for the toggle.
+   Values are "R G B" triplets so Tailwind's `rgb(var(--x) / <alpha-value>)`
+   pattern can control opacity per-use (e.g. bg-surface/5, border-border/10).
+   ========================================================================== */
+:root,
+.dark {
+  --bg: 11 17 32; /* schema-navy: deep, blue-tinted, deliberately not pure black */
+  --bg-soft: 16 24 40;
+  --surface: 255 255 255; /* glass tint base — used at low alpha on dark */
+  --border: 255 255 255;
+  --ink: 238 241 246;
+  --ink-soft: 147 160 180;
+
+  --gold: 227 168 87; /* signature accent — "verified record" warmth */
+  --periwinkle: 124 156 247; /* structural accent — links, secondary CTAs */
+  --sage: 116 180 155; /* status accent — used sparingly (availability, success) */
+}
+
+.light {
+  --bg: 245 247 250;
+  --bg-soft: 255 255 255;
+  --surface: 14 22 38; /* glass tint base — used at low alpha on light */
+  --border: 14 22 38;
+  --ink: 14 22 38;
+  --ink-soft: 85 97 122;
+
+  --gold: 185 131 46; /* darkened for AA contrast on light backgrounds */
+  --periwinkle: 74 99 214;
+  --sage: 63 143 111;
+}
+
+@layer base {
+  * {
+    @apply border-border/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* offset for sticky nav when jumping to #anchors */
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: rgb(var(--gold) / 0.28);
+    color: rgb(var(--ink));
+  }
+
+  /* Visible keyboard focus everywhere — never rely on hover alone. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--periwinkle));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Slim, theme-aware scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--ink-soft) / 0.35);
+    border-radius: 999px;
+    border: 2px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--gold) / 0.6);
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used by cards throughout the site */
+  .glass {
+    @apply bg-surface/[0.045] backdrop-blur-xl border border-border/10;
+  }
+
+  .glass-strong {
+    @apply bg-surface/[0.07] backdrop-blur-xl border border-border/[0.14];
+  }
+
+  /* Subtle gradient text used sparingly — one or two words per section, not
+     whole headlines, per the design's "spend boldness in one place" rule. */
+  .text-gold-gradient {
+    background: linear-gradient(
+      100deg,
+      rgb(var(--gold)) 0%,
+      rgb(var(--gold) / 0.65) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Faint blueprint/schema grid used as ambient texture, never as a loud pattern */
+  .bg-schema-grid {
+    background-image: linear-gradient(
+        to right,
+        rgb(var(--border) / 0.06) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgb(var(--border) / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Section eyebrow — the recurring "table name" label, e.g. "# profile" */
+  .eyebrow {
+    @apply font-mono text-xs sm:text-sm tracking-wide text-gold/90 inline-flex items-center gap-2;
+  }
+}
+
+/* ==========================================================================
+   Motion & accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
